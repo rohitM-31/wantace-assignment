@@ -1,0 +1,9 @@
+# Decisions
+
+## Stack
+
+MERN, as requested: Vite + React on the client, Express on the server, MongoDB via Mongoose. Mongo felt like the natural fit here rather than Postgres, because the config document (nested questions → options, variable shape) is genuinely document-shaped. And Dale’s non-technical edits map cleanly onto “replace this nested document” rather than something join-heavy, relational update stuff. Vite over Next.js too, since this app really doesn’t need SSR or the file-based routing complexity , it’s just two client-rendered surfaces sitting behind a REST API, and Vite keeps the build … simple. Tailwind for styling, so we can move fast without hand-rolling a whole design system. JWT in an httpOnly cookie (not raw Basic Auth headers) for the owner panel, because the frontend and API are on different domains (Vercel + Render) and cookie-based session management is the usual approach to keep a React SPA “logged in” across reloads. Also, it avoids shoving a token into localStorage, which is more exposed to XSS stuff.
+
+## The pricing formula, in plain language
+
+Every estimate starts with the roof’s square footage. We price the material itself per square foot, then add 10% on top as a waste allowance (offcuts, mistakes, extra ridge/valley material, etc.) contractors always end up buying more material than the bare square footage actually implies. Separately, if there’s old roofing to remove, that portion is also priced per square foot, but on the raw area. For tear-off, the waste factor doesn’t really apply, since you’re not buying tear-off material. Then those two costs get added together, and multiplied by a pitch factor and a stories factor. So, a steep three-story roof costs more to work on than a flat one-story roof, independently of material. Finally a flat $350 permit fee gets added last, after the multipliers , because a permit is a fixed regulatory cost, not something that scales with roof difficulty.
